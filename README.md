@@ -1,57 +1,62 @@
-# 中国股债商金多资产再平衡研究
+# China Multi-Asset Rebalancing Research
 
-## 简介
-结合海外养老金的再平衡经验，比较中国股票、债券、商品与黄金组合在不同再平衡方案下的收益、波动、回撤及换手率。研究包括主样本回测、参数敏感性、样本起点、股票指数替代和滚动持有期检验。
+## Overview
 
-## 回测结果
-本样本中，再平衡的价值更明显地体现在风险控制，而非大幅增加收益。六类再平衡方案年化收益约 7.93%—8.18%，买入持有为 7.44%；年化波动约 10.32%—10.58%，低于买入持有的 11.79%。
+Drawing on overseas pension funds' rebalancing practices, this study compares returns, volatility, drawdowns, and turnover across rebalancing approaches for Chinese equities, bonds, commodities, and gold. It includes full-sample backtests, parameter sensitivity, alternative start dates, equity-index substitution, and rolling holding-period tests.
 
-趋势对照方案并未占优：其最大回撤约 46.70%，年化单边换手约 262.49%。
+## Backtest Results
 
-## 方案横向对比
-各方案采用相同的股债商金资产池和回测区间。定期方案 A—D 对应不同调仓周期。
+In this sample, rebalancing contributes primarily to risk control rather than a substantial increase in returns. The six rebalancing approaches deliver annualized returns of approximately 7.93%–8.18%, versus 7.44% for buy and hold, with annualized volatility of approximately 10.32%–10.58%, versus 11.79%.
 
-| 方案 | 年化收益 | 年化波动 | 夏普 | 最大回撤 | 年化单边换手 |
+The trend-based comparator does not outperform: its maximum drawdown is approximately 46.70%, with annualized one-way turnover of approximately 262.49%.
+
+## Comparison of Approaches
+
+All approaches use the same equity, bond, commodity, and gold universe and backtest period. Periodic approaches A–D represent different rebalancing frequencies.
+
+| Approach | Annualized return | Annualized volatility | Sharpe ratio | Maximum drawdown | Annualized one-way turnover |
 |---|---|---|---|---|---|
-| 买入持有 | 7.44% | 11.79% | 0.608 | -24.00% | 0.00% |
-| 定期方案 A | 7.94% | 10.34% | 0.725 | -19.20% | 16.82% |
-| 定期方案 B | 7.98% | 10.40% | 0.725 | -19.05% | 10.03% |
-| 定期方案 C | 8.05% | 10.44% | 0.729 | -19.37% | 7.49% |
-| 定期方案 D | 8.02% | 10.52% | 0.722 | -19.30% | 5.43% |
-| 偏离触发方案 | 8.18% | 10.32% | 0.748 | -19.94% | 6.88% |
-| 混合方案 | 7.93% | 10.58% | 0.711 | -21.24% | 4.44% |
-| 趋势对照 | 7.00% | 20.02% | 0.403 | -46.70% | 262.49% |
+| Buy and hold | 7.44% | 11.79% | 0.608 | -24.00% | 0.00% |
+| Periodic rebalancing A | 7.94% | 10.34% | 0.725 | -19.20% | 16.82% |
+| Periodic rebalancing B | 7.98% | 10.40% | 0.725 | -19.05% | 10.03% |
+| Periodic rebalancing C | 8.05% | 10.44% | 0.729 | -19.37% | 7.49% |
+| Periodic rebalancing D | 8.02% | 10.52% | 0.722 | -19.30% | 5.43% |
+| Deviation-triggered rebalancing | 8.18% | 10.32% | 0.748 | -19.94% | 6.88% |
+| Hybrid rebalancing | 7.93% | 10.58% | 0.711 | -21.24% | 4.44% |
+| Trend-based comparator | 7.00% | 20.02% | 0.403 | -46.70% | 262.49% |
 
-![风险收益对比](assets/risk-return.png)
-![累计净值](assets/results.png)
+![Risk and return comparison](assets/risk-return.png)
+![Cumulative portfolio value](assets/results.png)
 
-## 稳健性检验
-| 检验 | 内容 |
+## Robustness Tests
+
+| Test | Description |
 |---|---|
-| 参数敏感性 | 比较六组混合方案的收益和风险指标 |
-| 样本起点 | 分别从 2009、2013 和 2017 年起算 |
-| 股票指数替代 | 将股票代理替换为中证800 |
-| 滚动持有期 | 统计股债子组合不同持有期的收益分布 |
+| Parameter sensitivity | Compare return and risk metrics across six hybrid configurations |
+| Sample start date | Start in 2009, 2013, and 2017 respectively |
+| Equity-index substitution | Replace the equity proxy with the CSI 800 |
+| Rolling holding periods | Examine return distributions for the equity–bond subportfolio |
 
-![稳健性结果](assets/robustness.png)
+![Robustness results](assets/robustness.png)
 
-六组参数敏感性方案的夏普范围为 0.709—0.739，年化收益为 7.90%—8.10%。参数检验采用全样本数据。
+Across the six parameter configurations, Sharpe ratios range from 0.709 to 0.739 and annualized returns from 7.90% to 8.10%. Parameter tests use the full sample.
 
-### 不同入场时点的收益分布
+### Return Distributions Across Entry Dates
 
-以 50/50 股债年度再平衡组合为例，逐月改变入场时点，比较持有 1 年、3 年和 5 年的年化收益。每个点对应一个入场时点下的持有结果。
+For a 50/50 equity–bond portfolio rebalanced annually, entry dates are shifted monthly to compare annualized returns over 1-, 3-, and 5-year holding periods. Each point represents the result for one entry date.
 
-![50/50 股债年度再平衡组合不同入场时点的年化收益分布](assets/rolling-return-distribution.png)
+![Annualized return distributions across entry dates](assets/rolling-return-distribution.png)
 
-样本中，持有 1 年的收益较分散，仍有较多亏损情形；持有期延长至 3 年、5 年后，年化收益分布逐渐收敛，5 年持有期的样本收益均为正。这项检验用于观察收益对入场时点和持有期限的敏感程度。
+One-year returns are widely dispersed, including numerous losses. The distribution narrows over 3- and 5-year holding periods, with all sampled 5-year returns positive. This test examines sensitivity to entry timing and holding period.
 
-图表来自原研究的股债子组合检验；入场频率为每月最后一个共同交易日，单边交易成本为 10 个基点。
+The chart comes from the original equity–bond subportfolio analysis. Entry dates are the last common trading day of each month; one-way transaction costs are 10 basis points.
 
-[绩效表与稳健性检验明细](docs/结果与检验.md)
+[Performance tables and robustness details](docs/results.md)
 
-## 数据与口径
-主回测区间为 2009-01-19 至 2026-06-22。指标沿用原文件定义，最大回撤为负数；成本假设沿用原研究。滚动持有期检验采用 50/50 股债子组合，其余主回测采用股债商金四资产组合。
+## Data and Conventions
 
-## 公开范围
+The main backtest runs from 2009-01-19 to 2026-06-22. Metrics and cost assumptions follow the original research; maximum drawdown is reported as a negative value. Rolling holding-period tests use the 50/50 equity–bond subportfolio; the main backtests use the four-asset equity, bond, commodity, and gold portfolio.
 
-仅展示研究主题、历史结果图片与汇总统计。源码、信号公式、策略参数、调仓规则和原始数据文件不在本仓库中发布。
+## Public Materials
+
+This repository presents research topics, historical results charts, and summary statistics. Source code, signal formulas, strategy parameters, rebalancing rules, and raw data files are not published here.
